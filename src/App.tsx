@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import Header from './components/Header';
 import LotSizeCalculator from './components/LotSizeCalculator';
 import PipCalculator from './components/PipCalculator';
+import RiskRewardCalculator from './components/RiskRewardCalculator';
 import { useTheme } from './contexts/ThemeContext';
 
 function App() {
   const { theme } = useTheme();
-  const [activeTab, setActiveTab] = useState<'lot-size' | 'pip-calculator'>('lot-size');
+  const [activeTab, setActiveTab] = useState<'lot-size' | 'pip-calculator' | 'risk-reward'>('lot-size');
   const [currentLotSize, setCurrentLotSize] = useState<number>(0);
 
   return (
@@ -17,7 +18,7 @@ function App() {
         {/* Navigation Tabs */}
         <div className="flex justify-center mb-12">
           <div className="bg-white dark:bg-gray-800 rounded-3xl p-3 shadow-2xl border border-gray-200 dark:border-gray-700 backdrop-blur-sm">
-            <div className="flex gap-3">
+            <div className="flex flex-wrap justify-center gap-3">
               <button
                 onClick={() => setActiveTab('lot-size')}
                 className={`px-8 py-4 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 ${
@@ -38,6 +39,16 @@ function App() {
               >
                 Advanced Pip Calculator
               </button>
+              <button
+                onClick={() => setActiveTab('risk-reward')}
+                className={`px-8 py-4 rounded-2xl font-bold transition-all duration-300 transform hover:scale-105 ${
+                  activeTab === 'risk-reward'
+                    ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-2xl shadow-purple-500/25'
+                    : 'text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-gray-700'
+                }`}
+              >
+                Risk Reward Calculator
+              </button>
             </div>
           </div>
         </div>
@@ -49,6 +60,9 @@ function App() {
           )}
           {activeTab === 'pip-calculator' && (
             <PipCalculator />
+          )}
+          {activeTab === 'risk-reward' && (
+            <RiskRewardCalculator />
           )}
         </div>
 
